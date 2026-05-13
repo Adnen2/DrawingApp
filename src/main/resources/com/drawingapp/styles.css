@@ -1,0 +1,174 @@
+/* Modern dark theme for DrawingApp - polished, glassy look */
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica", sans-serif;
+    -fx-base: #0b1220;
+    -fx-text-fill: #e6eef8;
+}
+
+/* App background */
+.border-pane {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #0b1220 0%, #071018 100%);
+}
+
+/* Toolbar - glassy gradient with soft shadow */
+.main-toolbar {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(34,40,49,0.95), rgba(20,24,32,0.85));
+    -fx-background-insets: 0;
+    -fx-padding: 10 12 10 12;
+    -fx-spacing: 8;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 10, 0.0, 0, 3);
+}
+
+.main-toolbar .label {
+    -fx-text-fill: #cfe8ff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+/* Toggle buttons as segmented pill controls */
+.main-toolbar .toggle-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dbeafe;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-color: transparent;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+}
+.main-toolbar .toggle-button:hover {
+    -fx-background-color: rgba(255,255,255,0.03);
+}
+.main-toolbar .toggle-button:selected {
+    -fx-background-color: linear-gradient(#ef476f, #ff8fab);
+    -fx-text-fill: white;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Standard toolbar buttons - pill shaped */
+.main-toolbar .button {
+    -fx-background-color: linear-gradient(#6b7280, #4b5563);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 999;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0.0, 0, 2);
+}
+.main-toolbar .button:hover {
+    -fx-background-color: linear-gradient(#ef476f, #ff8fab);
+    -fx-translate-y: -1;
+}
+.main-toolbar .button:focused {
+    -fx-effect: dropshadow(gaussian, rgba(239,71,111,0.18), 10, 0.0, 0, 0);
+}
+
+/* ColorPicker compact styling */
+.color-picker {
+    -fx-padding: 0 6;
+}
+.color-picker .button {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+/* Right panel card */
+.right .vbox {
+    -fx-background-color: linear-gradient(#0f1724, #09101a);
+    -fx-padding: 12;
+    -fx-spacing: 8;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0.0, 0, 4);
+    -fx-border-color: rgba(255,255,255,0.03);
+    -fx-border-radius: 10;
+}
+
+/* Support direct styleClass on the VBox (right-vbox) */
+.right-vbox {
+    -fx-background-color: linear-gradient(#0f1724, #09101a);
+    -fx-padding: 12;
+    -fx-spacing: 8;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0.0, 0, 4);
+    -fx-border-color: rgba(255,255,255,0.03);
+    -fx-border-radius: 10;
+}
+
+/* Log area style */
+.text-area {
+    -fx-control-inner-background: #071029;
+    -fx-background-color: transparent;
+    -fx-text-fill: #cfe8ff;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-border-color: transparent;
+}
+.text-area .content {
+    -fx-padding: 8;
+}
+
+/* Canvas look: subtle grid and inner glow */
+.canvas {
+    -fx-background-color: linear-gradient(#06121a, #071827);
+    -fx-border-color: rgba(255,255,255,0.04);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 12, 0.0, 0, 4);
+}
+
+/* Lightweight grid overlay */
+.canvas {
+    -fx-background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    -fx-background-size: 40px 40px, 40px 40px;
+}
+
+/* ComboBox and other inputs */
+.combo-box, .combo-box .list-cell {
+    -fx-background-color: #071026;
+    -fx-text-fill: #dbeafe;
+}
+
+/* Small helpers */
+.label.small {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Tooltip polish */
+.tooltip {
+    -fx-background-color: linear-gradient(#0b1228, #07101a);
+    -fx-text-fill: #e6eef8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 8, 0.0, 0, 2);
+    -fx-font-size: 12px;
+}
+.tooltip .label {
+    -fx-text-fill: #cfe8ff;
+}
+
+/* Separator subtle color */
+.separator {
+    -fx-background-color: rgba(255,255,255,0.04);
+}
+
+/* Toggle focus ring */
+.toggle-button:focused {
+    -fx-effect: dropshadow(gaussian, rgba(239,71,111,0.12), 8, 0.0, 0, 0);
+}
+
+/* Nice scrollbar for log area (light touch) */
+.text-area .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+/* Responsive spacing on smaller windows */
+@media screen and (max-width: 900px) {
+    .main-toolbar { -fx-padding: 6; }
+    .main-toolbar .label { -fx-font-size: 12px; }
+    .main-toolbar .button, .main-toolbar .toggle-button { -fx-padding: 5 10; }
+}

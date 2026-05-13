@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.canvas.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.drawingapp.controller.MainController"
+            prefWidth="1000" prefHeight="700">
+
+    <top>
+        <ToolBar styleClass="main-toolbar">
+            <Label text="Forme :" />
+            <ToggleButton fx:id="btnRect" text="Rectangle" selected="true">
+                <tooltip>
+                    <Tooltip text="Rectangle (R)" />
+                </tooltip>
+            </ToggleButton>
+            <ToggleButton fx:id="btnCircle" text="Circle">
+                <tooltip>
+                    <Tooltip text="Cercle (C)" />
+                </tooltip>
+            </ToggleButton>
+            <ToggleButton fx:id="btnLine"   text="Line">
+                <tooltip>
+                    <Tooltip text="Ligne (L)" />
+                </tooltip>
+            </ToggleButton>
+            <Separator/>
+            <Label text="Couleur :"/>
+            <ColorPicker fx:id="colorPicker">
+                <tooltip>
+                    <Tooltip text="Choisir la couleur" />
+                </tooltip>
+            </ColorPicker>
+            <Separator/>
+            <Button text="↩ Annuler"   onAction="#onUndo">
+                <tooltip>
+                    <Tooltip text="Annuler (Ctrl+Z)" />
+                </tooltip>
+            </Button>
+            <Button text="↪ Rétablir"  onAction="#onRedo">
+                <tooltip>
+                    <Tooltip text="Rétablir (Ctrl+Y)" />
+                </tooltip>
+            </Button>
+            <Button text="Effacer"     onAction="#onClearCanvas">
+                <tooltip>
+                    <Tooltip text="Effacer le canevas" />
+                </tooltip>
+            </Button>
+            <Separator/>
+            <Button text="Enregistrer"  onAction="#onSave">
+                <tooltip>
+                    <Tooltip text="Sauvegarder le dessin" />
+                </tooltip>
+            </Button>
+            <Button text="Ouvrir"       onAction="#onOpen">
+                <tooltip>
+                    <Tooltip text="Ouvrir un dessin" />
+                </tooltip>
+            </Button>
+            <Separator/>
+            <Label text="Journal :"/>
+            <ComboBox fx:id="logStrategyCombo" onAction="#onLogStrategyChanged"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <Canvas fx:id="drawingCanvas" width="750" height="620" styleClass="canvas"/>
+    </center>
+
+    <right>
+        <VBox prefWidth="240" styleClass="right-vbox" style="-fx-padding: 8; -fx-spacing: 6;">
+            <Label text="Journal des actions" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="logArea" editable="false" wrapText="true"
+                      VBox.vgrow="ALWAYS" style="-fx-font-size: 11px;"/>
+        </VBox>
+    </right>
+</BorderPane>
